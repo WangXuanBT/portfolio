@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Max Wang's Portfolio Showcase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+      color: #e6e6e6;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #9b5de5, #00d4ff);
+      color: white;
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+      text-shadow: 0 0 15px rgba(0, 212, 255, 0.7);
+    }
+
+    nav {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      color: #00d4ff;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #4beaff;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    section h2 {
+      font-size: 2.2em;
+      text-align: center;
+      margin-bottom: 20px;
+      color: #9b5de5;
+    }
+
+    .content {
+      font-size: 1.2em;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .content a {
+      color: #00d4ff;
+      font-weight: bold;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .content a:hover {
+      color: #4beaff;
+    }
+
+    img {
+      display: block;
+      margin: 20px auto;
+      max-width: 90%;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #111;
+      color: #aaa;
+      font-size: 0.9em;
+    }
+
+    button.download {
+      background: linear-gradient(135deg, #9b5de5, #00d4ff);
+      border: none;
+      padding: 12px 24px;
+      color: white;
+      font-size: 1.1em;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+      margin-top: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    button.download:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #00d4ff, #9b5de5);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💎 Max Wang's Portfolio Showcase</h1>
+  </header>
+
+  <nav>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#article">Article</a>
+  </nav>
+
+  <section id="portfolio">
+    <h2>Portfolio</h2>
+    <div class="content">
+      <p>
+        As a video content creator, I've established a presence on Chinese video platform:<br>
+        <a href="https://space.bilibili.com/1958173497" target="_blank">My Chinese Channel</a>
+      </p>
+      <img src="cn.png" alt="Bilibili Website">
+      <p>
+        Recognizing the global reach of my content, I've created English versions of my videos using AI tools.<br>
+        These are hosted on YouTube:<br>
+        <a href="https://www.youtube.com/channel/UCeKIIb3apLlB07zJUTQTlSw" target="_blank">My English Channel</a>
+      </p>
+      <img src="en.png" alt="YouTube Channel">
+    </div>
+  </section>
+
+  <section id="article">
+    <h2>Large Language Model Article</h2>
+    <div class="content">
+      <p>
+        I really appreciate if you take a moment to review an article I published on March 5, 2023.<br>
+        Chinese version:<br>
+        <a href="https://zhuanlan.zhihu.com/p/611553187" target="_blank">Zhihu</a> | 
+        <a href="https://www.bilibili.com/read/cv22215198" target="_blank">Bilibili</a>
+      </p>
+      <p>
+        English translated version: <br>
+        <button class="download" onclick="window.open('In-depth_Discussion_on_ChatGPTs_Large_Language_Model_Technology.pdf')">
+          📥 Download PDF
+        </button>
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Max Wang. All rights reserved.
+  </footer>
+
+</body>
+</html>
+
