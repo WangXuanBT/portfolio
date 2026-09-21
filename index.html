@@ -3,163 +3,376 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Max Wang's Portfolio Showcase</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Max Wang — Senior Software Engineer, AI engineer, and founder of Vectras Software. Commercial software products, enterprise engineering, AI/ML, and technical content.">
+  <title>Max Wang | Senior Software Engineer & Product Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #11182a;
+      --panel-2: #151e33;
+      --text: #f4f7fb;
+      --muted: #a8b3c7;
+      --line: rgba(255,255,255,.10);
+      --accent: #79a7ff;
+      --accent-2: #65dfc9;
+      --shadow: 0 18px 50px rgba(0,0,0,.28);
+      --radius: 18px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #1e1e2f, #2a2a40);
-      color: #e6e6e6;
-      overflow-x: hidden;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(79,116,255,.18), transparent 30%),
+        radial-gradient(circle at 85% 10%, rgba(65,220,189,.10), transparent 26%),
+        var(--bg);
+      line-height: 1.65;
     }
 
-    header {
-      text-align: center;
-      padding: 60px 20px;
-      background: linear-gradient(135deg, #9b5de5, #00d4ff);
-      color: white;
-      position: relative;
-    }
-
-    header h1 {
-      font-size: 3em;
-      margin: 0;
-      text-shadow: 0 0 15px rgba(0, 212, 255, 0.7);
-    }
+    a { color: inherit; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
 
     nav {
-      text-align: center;
-      margin: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(11,16,32,.78);
+      border-bottom: 1px solid var(--line);
     }
 
-    nav a {
-      margin: 0 15px;
+    .nav-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand { font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .94rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 112px 0 86px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(121,167,255,.25);
+      background: rgba(121,167,255,.08);
+      color: #b9d0ff;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+
+    h1 {
+      margin: 22px 0 18px;
+      max-width: 900px;
+      font-size: clamp(3rem, 7vw, 5.8rem);
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+
+    .hero h2 {
+      margin: 0 0 22px;
+      color: var(--accent);
+      font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+      font-weight: 600;
+      letter-spacing: -.02em;
+    }
+
+    .hero p {
+      max-width: 780px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
       text-decoration: none;
-      font-weight: bold;
-      color: #00d4ff;
-      transition: color 0.3s;
+      font-weight: 600;
+      font-size: .93rem;
+      transition: .2s ease;
+    }
+    .button.primary { background: var(--accent); color: #07111f; border-color: transparent; }
+    .button:hover { transform: translateY(-1px); border-color: rgba(121,167,255,.45); }
+
+    section { padding: 82px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 220px 1fr; gap: 36px; margin-bottom: 34px; }
+    .section-kicker { color: var(--accent-2); font-weight: 700; font-size: .82rem; text-transform: uppercase; letter-spacing: .12em; }
+    .section-head h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.15rem); line-height: 1.05; letter-spacing: -.04em; }
+    .section-head p { margin: 13px 0 0; color: var(--muted); max-width: 760px; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.018));
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .card.featured { grid-column: span 2; }
+    .card-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+    .tag { color: var(--accent-2); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+    .card h3 { margin: 10px 0 8px; font-size: 1.38rem; letter-spacing: -.025em; }
+    .card p { margin: 0; color: var(--muted); }
+    .card ul { margin: 18px 0 0; padding-left: 19px; color: var(--muted); }
+    .card li + li { margin-top: 7px; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
+    .card-links a { color: #c7d8ff; font-weight: 600; text-decoration: none; font-size: .9rem; }
+    .card-links a:hover { color: white; }
+
+    .experience { display: grid; gap: 16px; }
+    .exp-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 36px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+    .exp-row:first-child { border-top: 0; }
+    .exp-meta { color: var(--muted); font-size: .9rem; }
+    .exp-main h3 { margin: 0 0 6px; font-size: 1.18rem; }
+    .exp-main p { margin: 0; color: var(--muted); }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill {
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 999px;
+      color: #d8e0ee;
+      font-size: .86rem;
     }
 
-    nav a:hover {
-      color: #4beaff;
-    }
-
-    section {
-      padding: 60px 20px;
-      max-width: 1000px;
-      margin: auto;
-    }
-
-    section h2 {
-      font-size: 2.2em;
-      text-align: center;
-      margin-bottom: 20px;
-      color: #9b5de5;
-    }
-
-    .content {
-      font-size: 1.2em;
-      line-height: 1.8;
-      text-align: center;
-    }
-
-    .content a {
-      color: #00d4ff;
-      font-weight: bold;
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-
-    .content a:hover {
-      color: #4beaff;
-    }
-
-    img {
-      display: block;
-      margin: 20px auto;
-      max-width: 90%;
+    .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .media-card img {
+      width: 100%;
+      margin-top: 18px;
       border-radius: 12px;
-      box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+      border: 1px solid var(--line);
+      display: block;
     }
 
-    footer {
-      text-align: center;
-      padding: 20px;
-      background: #111;
-      color: #aaa;
-      font-size: 0.9em;
-    }
+    .article-card { grid-column: span 2; }
+    .article-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 
-    button.download {
-      background: linear-gradient(135deg, #9b5de5, #00d4ff);
-      border: none;
-      padding: 12px 24px;
-      color: white;
-      font-size: 1.1em;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: transform 0.2s, background 0.3s;
-      margin-top: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    }
+    footer { padding: 34px 0 46px; color: var(--muted); font-size: .88rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 
-    button.download:hover {
-      transform: scale(1.05);
-      background: linear-gradient(135deg, #00d4ff, #9b5de5);
+    @media (max-width: 780px) {
+      .nav-inner { align-items: flex-start; flex-direction: column; padding: 16px 0; }
+      .nav-links { gap: 14px; }
+      .hero { padding: 80px 0 64px; }
+      .section-head, .exp-row { grid-template-columns: 1fr; gap: 10px; }
+      .grid, .content-grid { grid-template-columns: 1fr; }
+      .card.featured, .article-card { grid-column: span 1; }
+      section { padding: 64px 0; }
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <h1>💎 Max Wang's Portfolio Showcase</h1>
-  </header>
-
   <nav>
-    <a href="#portfolio">Portfolio</a>
-    <a href="#article">Article</a>
+    <div class="container nav-inner">
+      <a class="brand" href="#top">Max Wang</a>
+      <div class="nav-links">
+        <a href="#products">Products</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#content">Technical Content</a>
+      </div>
+    </div>
   </nav>
 
-  <section id="portfolio">
-    <h2>Portfolio</h2>
-    <div class="content">
+  <header class="hero" id="top">
+    <div class="container">
+      <span class="eyebrow">Calgary, Canada · Software Engineering · AI · Product Development</span>
+      <h1>Max Wang</h1>
+      <h2>Senior Software Engineer & Product Builder</h2>
       <p>
-        As a video content creator, I've established a presence on Chinese video platform:<br>
-        <a href="https://space.bilibili.com/1958173497" target="_blank">My Chinese Channel</a>
+        I build complex software systems and turn ideas into production-ready products. My background spans enterprise applications, AI/ML, backend engineering, data visualization, and end-to-end commercial software development.
       </p>
-      <img src="cn.png" alt="Bilibili Website">
-      <p>
-        Recognizing the global reach of my content, I've created English versions of my videos using AI tools.<br>
-        These are hosted on YouTube:<br>
-        <a href="https://www.youtube.com/channel/UCeKIIb3apLlB07zJUTQTlSw" target="_blank">My English Channel</a>
-      </p>
-      <img src="en.png" alt="YouTube Channel">
+      <div class="actions">
+        <a class="button primary" href="#products">Explore products</a>
+        <a class="button" href="https://vectras-software.com/" target="_blank" rel="noopener">Vectras Software</a>
+        <a class="button" href="https://acetcf.com/" target="_blank" rel="noopener">AceTCF</a>
+        <a class="button" href="mailto:maxbt9527@gmail.com">Contact me</a>
+      </div>
     </div>
-  </section>
+  </header>
 
-  <section id="article">
-    <h2>Large Language Model Article</h2>
-    <div class="content">
-      <p>
-        I really appreciate if you take a moment to review an article I published on March 5, 2023.<br>
-        Chinese version:<br>
-        <a href="https://zhuanlan.zhihu.com/p/611553187" target="_blank">Zhihu</a> | 
-        <a href="https://www.bilibili.com/read/cv22215198" target="_blank">Bilibili</a>
-      </p>
-      <p>
-        English translated version: <br>
-        <button class="download" onclick="window.open('In-depth_Discussion_on_ChatGPTs_Large_Language_Model_Technology.pdf')">
-          📥 Download PDF
-        </button>
-      </p>
-    </div>
-  </section>
+  <main>
+    <section id="products">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Selected Products</div>
+          <div>
+            <h2>Software I design, build, launch, and operate.</h2>
+            <p>As founder of Vectras Software, I work across the complete product lifecycle: problem definition, architecture, implementation, deployment, monetization, documentation, customer support, and continuous iteration.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <article class="card featured">
+            <div class="card-top"><span class="tag">AI SaaS</span><span class="tag">Live Product</span></div>
+            <h3>AceTCF</h3>
+            <p>AI-powered TCF Canada preparation platform combining structured practice across listening, reading, writing, and speaking with review workflows and AI-assisted feedback.</p>
+            <ul>
+              <li>Full-stack product development and production operations</li>
+              <li>AI-assisted writing and speaking practice workflows</li>
+              <li>Subscription billing, structured content, progress, notes, and review tools</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://acetcf.com/" target="_blank" rel="noopener">Visit AceTCF →</a>
+              <a href="https://acetcf.com/tcf-canada-writing-speaking" target="_blank" rel="noopener">Writing & Speaking →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="tag">Microsoft-Certified Power BI Visual</span>
+            <h3>ProGantt</h3>
+            <p>Project schedule reporting with dependencies, critical-path analysis, baselines, milestones, hierarchy, swimlanes, and enterprise-scale rendering.</p>
+            <div class="card-links"><a href="https://vectras-software.com/products/progantt/" target="_blank" rel="noopener">View product →</a></div>
+          </article>
+
+          <article class="card">
+            <span class="tag">Microsoft-Certified Power BI Visual</span>
+            <h3>ProSankey</h3>
+            <p>Interactive Sankey and flow visualization with path mode, graph mode, loop-safe layout, cycle handling, and temporal graph analysis.</p>
+            <div class="card-links"><a href="https://vectras-software.com/products/prosankey/" target="_blank" rel="noopener">View product →</a></div>
+          </article>
+
+          <article class="card">
+            <span class="tag">Microsoft-Certified Power BI Visual</span>
+            <h3>ProRoadmap</h3>
+            <p>Strategic roadmap visualization with quarter-first timelines, hierarchy, swimlanes, status rules, OKR binding, progress overlays, and milestones.</p>
+            <div class="card-links"><a href="https://vectras-software.com/products/proroadmap/" target="_blank" rel="noopener">View product →</a></div>
+          </article>
+
+          <article class="card">
+            <span class="tag">Microsoft-Certified Power BI Visual</span>
+            <h3>ProCalendar Heatmap</h3>
+            <p>Date-based analytics across annual, monthly, multi-year, fiscal-quarter, and week-by-hour heatmap modes with native Power BI interactions.</p>
+            <div class="card-links"><a href="https://vectras-software.com/products/procalendar-heatmap/" target="_blank" rel="noopener">View product →</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Experience</div>
+          <div>
+            <h2>13+ years across enterprise software, AI, and product engineering.</h2>
+            <p>My career has moved from Android and backend systems into AI architecture, enterprise software, and independently operated commercial products.</p>
+          </div>
+        </div>
+
+        <div class="experience">
+          <div class="exp-row">
+            <div class="exp-meta">2026 — Present<br>Calgary, Canada</div>
+            <div class="exp-main"><h3>Founder · Vectras Software</h3><p>Independent product development and operations across commercial Power BI visuals and AI-powered SaaS.</p></div>
+          </div>
+          <div class="exp-row">
+            <div class="exp-meta">2024 — 2026<br>Calgary, Canada</div>
+            <div class="exp-main"><h3>Full Cycle Developer · Emerald Associates</h3><p>Enterprise Oracle Primavera P6 applications and automation using Java/Kotlin, API integrations, product upgrades, build systems, testing, troubleshooting, and production maintenance.</p></div>
+          </div>
+          <div class="exp-row">
+            <div class="exp-meta">2019 — 2024<br>Beijing, China</div>
+            <div class="exp-main"><h3>Senior AI Algorithm Engineer & Senior Architect · Beijing Bailian Intelligent Technology</h3><p>Technical leadership and architecture across OCR, computer vision, NLP, LLM/RAG systems, and production AI applications.</p></div>
+          </div>
+          <div class="exp-row">
+            <div class="exp-meta">2013 — 2019<br>Beijing, China</div>
+            <div class="exp-main"><h3>Software Engineering · Xinmeihutong, NetEase, TCL Mobile & others</h3><p>Android applications, backend services, and large-scale data-processing systems, including Kika Keyboard and consumer mobile products.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Technical Scope</div>
+          <div><h2>Broad stack, with depth where systems get difficult.</h2></div>
+        </div>
+        <div class="skills">
+          <span class="skill">Java</span><span class="skill">Kotlin</span><span class="skill">Python</span><span class="skill">TypeScript / JavaScript</span><span class="skill">React</span><span class="skill">Spring</span><span class="skill">SQL</span><span class="skill">Oracle Primavera P6</span><span class="skill">Power BI Custom Visuals</span><span class="skill">PyTorch</span><span class="skill">TensorFlow</span><span class="skill">OpenCV</span><span class="skill">LLMs</span><span class="skill">RAG</span><span class="skill">CUDA / TensorRT</span><span class="skill">Maven</span><span class="skill">Docker</span><span class="skill">Kubernetes</span><span class="skill">Redis</span><span class="skill">MySQL</span><span class="skill">MongoDB</span><span class="skill">Kafka</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="content">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Technical Content</div>
+          <div>
+            <h2>Writing and videos beyond day-to-day engineering.</h2>
+            <p>I also publish technical analysis and educational content in both Chinese and English. This material reflects a long-running interest in explaining how complex systems work.</p>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <article class="card media-card">
+            <span class="tag">Chinese Video Channel</span>
+            <h3>Bilibili</h3>
+            <p>Technical analysis and engineering-focused video content.</p>
+            <img src="cn.png" alt="Max Wang's Bilibili channel preview">
+            <div class="card-links"><a href="https://space.bilibili.com/1958173497" target="_blank" rel="noopener">Open Bilibili →</a></div>
+          </article>
+
+          <article class="card media-card">
+            <span class="tag">English Video Channel</span>
+            <h3>YouTube</h3>
+            <p>English-language versions of selected technical content, produced with AI-assisted workflows.</p>
+            <img src="en.png" alt="Max Wang's YouTube channel preview">
+            <div class="card-links"><a href="https://www.youtube.com/channel/UCeKIIb3apLlB07zJUTQTlSw" target="_blank" rel="noopener">Open YouTube →</a></div>
+          </article>
+
+          <article class="card article-card">
+            <span class="tag">Technical Article · March 5, 2023</span>
+            <h3>In-depth Discussion on ChatGPT's Large Language Model Technology</h3>
+            <p>A long-form technical article published during the early mainstream adoption of ChatGPT, examining the technology behind large language models. Chinese versions are available on Zhihu and Bilibili, with an English PDF hosted here.</p>
+            <div class="article-actions">
+              <a class="button" href="https://zhuanlan.zhihu.com/p/611553187" target="_blank" rel="noopener">Zhihu</a>
+              <a class="button" href="https://www.bilibili.com/read/cv22215198" target="_blank" rel="noopener">Bilibili Article</a>
+              <a class="button primary" href="In-depth_Discussion_on_ChatGPTs_Large_Language_Model_Technology.pdf" target="_blank" rel="noopener">English PDF</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    © 2025 Max Wang. All rights reserved.
+    <div class="container footer-inner">
+      <div>© 2026 Max Wang. All rights reserved.</div>
+      <div>Calgary, Alberta · <a href="mailto:maxbt9527@gmail.com">maxbt9527@gmail.com</a></div>
+    </div>
   </footer>
-
 </body>
 </html>
-
